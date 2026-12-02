@@ -101,7 +101,9 @@ jobs:
   # They share simavr's gdb port, so they run one after another.
   suites:
     name: suites (native + AVR + simavr)
-    runs-on: ubuntu-latest
+    # Pinned: the AVR size, indirect-call and byte-identity baselines were recorded with the avr-gcc of ubuntu-24.04 (7.3.0);
+    # ubuntu-latest moved to 26.04 (avr-gcc 14), which generates different code and fails every baseline with no change to the sources.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with:
